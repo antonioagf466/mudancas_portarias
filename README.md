@@ -10,7 +10,7 @@
 > deixa as mudanças prontas para o resto da automação. Roda **automaticamente todos os dias às 9h**.
 
 > [!IMPORTANT]
-> **Todos os dados utilizados neste projeto são públicos, e seu uso neste portfólio foi autorizado pela AGERGS.**
+> **Todos os dados utilizados neste projeto são públicos, e/ou seu uso neste portfólio foi autorizado pela AGERGS.**
 > Nenhuma informação sigilosa ou pessoal é exibida.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
@@ -322,6 +322,6 @@ Estudante de Análise e Desenvolvimento de Sistemas (Senac-RS) · Estagiário de
 
 ---
 
-> **Todos os dados utilizados neste projeto são públicos, e seu uso neste portfólio foi autorizado pela AGERGS.**
+> **Todos os dados utilizados neste projeto são públicos, e/ou seu uso neste portfólio foi autorizado pela AGERGS.**
 
 [⬆ Voltar ao topo](#topo) · [⬅ Voltar ao portfólio](https://github.com/antonioagf466/portfolio)

@@ -1,0 +1,25 @@
+# Configuração local (caminhos reais da máquina)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Dados gerados pelo pipeline (nunca sobem para o GitHub)
+*.csv
+csv_da_vez.txt
+resposta_ai_*.txt
+resultado_*.json
+txt_enviar/
+txt_resposta/
+csv_em_txt/
+pasta_dos_json/
+logs/
+
+# Editor e sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -35,7 +35,7 @@
 - [Configuração com .env](#-configuração-com-env)
 - [Como executar](#-como-executar)
 - [Desafios e decisões técnicas](#-desafios-e-decisões-técnicas)
-- [Aprendizados e próximos passos](#-aprendizados-e-próximos-passos)
+- [Aprendizados](#-aprendizados)
 
 ---
 
@@ -302,7 +302,7 @@ python merge_respostas_doe.py
 
 ---
 
-## 📚 Aprendizados e próximos passos
+## 📚 Aprendizados
 
 **Aprendizados**
 
@@ -310,12 +310,18 @@ python merge_respostas_doe.py
 - **Planejar a falha:** o fallback attended e o merge que não move arquivos em caso de erro evitam perder dados.
 - **Separar configuração do código** deixou o projeto pronto para outro ambiente e para ser publicado.
 
-**Próximos passos**
+---
 
-- Repetir o **cabeçalho do CSV** em cada parte, já que hoje só a 1ª parte o recebe.
-- Avisar no Teams quando as duas tentativas do PAD falharem.
-- Usar `HH` (24h) no nome dos arquivos de resposta gerados pelo PAD.
+## 👤 Autor
+
+**Antonio Augusto Geraldes Filho**
+Estudante de Análise e Desenvolvimento de Sistemas (Senac-RS) · Estagiário de Dados/TI na AGERGS
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/antonio-augusto-geraldes-filho-b59bb234b/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)](https://github.com/antonioagf466)
 
 ---
 
-[⬆ Voltar ao topo](#topo) · [⬅ Voltar ao portfólio](https://github.com/antonioagf466/github_dados)
+> **Todos os dados utilizados neste projeto são públicos, e seu uso neste portfólio foi autorizado pela AGERGS.**
+
+[⬆ Voltar ao topo](#topo) · [⬅ Voltar ao portfólio](https://github.com/antonioagf466/portfolio)

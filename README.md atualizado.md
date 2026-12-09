@@ -8,7 +8,7 @@
 > **agente de IA no Copilot Studio** para identificar **portarias que nomeiam ou trocam
 > gestores e fiscais de contratos**, consolida as respostas em **JSON** com Python e
 > **atualiza automaticamente os gestores e fiscais de cada contrato** no
-> [aplicativo de Contratos](https://github.com/antonioagf466/github_dados/blob/main/Contratos/readme_contratos.md).
+> [aplicativo de Contratos](https://github.com/antonioagf466/Portfolio/blob/main/Contratos/Readme_contratos.md).
 > Roda **automaticamente todos os dias às 9h**.
 
 > [!IMPORTANT]

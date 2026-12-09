@@ -2,7 +2,7 @@
 
 # 👥 Gestores e Fiscais de Contratos no DOE com IA — AGERGS
 
-[⬅ Voltar ao portfólio](https://github.com/antonioagf466/github_dados)
+[⬅ Voltar ao portfólio](https://github.com/antonioagf466/portfolio)
 
 > Pipeline que lê as publicações do **Diário Oficial do Estado do RS (DOE)**, usa um
 > **agente de IA no Copilot Studio** para identificar **portarias que nomeiam ou trocam
@@ -35,7 +35,7 @@
 - [Configuração com .env](#-configuração-com-env)
 - [Como executar](#-como-executar)
 - [Desafios e decisões técnicas](#-desafios-e-decisões-técnicas)
-- [Aprendizados e próximos passos](#-aprendizados-e-próximos-passos)
+- [Aprendizados](#-aprendizados)
 
 ---
 
@@ -112,8 +112,8 @@ Nesse caso, o modo attended aproveita a sessão aberta, e o dia não fica sem pr
 
 ## 🔄 Fluxo do Power Automate Desktop
 
-![Fluxo do PAD — parte 1](imagens/pad_fluxo_parte1.png)
-![Fluxo do PAD — parte 2](imagens/pad_fluxo_parte2.png)
+![Fluxo do PAD — parte 1](imagens/imagem_fluxo1.png)
+![Fluxo do PAD — parte 2](imagens/imagem_fluxo2.png)
 
 | Etapa | Ações | O que acontece |
 |---|---|---|
@@ -136,7 +136,7 @@ Set-Location "C:\caminho\do\projeto"
 
 ## 🤖 Agente no Copilot Studio
 
-![Agente Processador de Portarias](imagens/agente_copilot_studio.png)
+![Agente Processador de Portarias](imagens/imagem_bot.png)
 
 O agente **Processador de Portarias** recebe o texto de cada parte e devolve **apenas** um array JSON
 ou a flag `NÃO RELEVANTE`. As instruções completas estão em
@@ -191,7 +191,7 @@ mostra qual é e encerra, em vez de falhar no meio do processamento.
 
 ## 📄 Exemplo de saída
 
-![JSON consolidado no VS Code](imagens/json_resultado.png)
+![JSON consolidado no VS Code](imagens/imagem_json.png)
 
 Estrutura do `resultado_*.json` (nomes fictícios):
 
@@ -199,14 +199,14 @@ Estrutura do `resultado_*.json` (nomes fictícios):
 [
   {
     "contrato": "055/2024",
-    "gestor": "Maria da Silva Santos, João Alves Ávila",
-    "fiscal": "João Oliveira Pereira, Roberto Pivetta",
+    "gestor": "Fulana Silva, Fulano Alves",
+    "fiscal": "Beltrano Santos, Beltrano Souza",
     "tipo": "nomeacao"
   },
   {
     "contrato": "112/2023",
     "gestor": null,
-    "fiscal": "Ana Paula Souza, Carlos Eduardo Lima",
+    "fiscal": "Fulana Silva, Beltrano Lima",
     "tipo": "alteracao"
   }
 ]
@@ -302,7 +302,7 @@ python merge_respostas_doe.py
 
 ---
 
-## 📚 Aprendizados e próximos passos
+## 📚 Aprendizados
 
 **Aprendizados**
 
@@ -310,12 +310,18 @@ python merge_respostas_doe.py
 - **Planejar a falha:** o fallback attended e o merge que não move arquivos em caso de erro evitam perder dados.
 - **Separar configuração do código** deixou o projeto pronto para outro ambiente e para ser publicado.
 
-**Próximos passos**
+---
 
-- Repetir o **cabeçalho do CSV** em cada parte, já que hoje só a 1ª parte o recebe.
-- Avisar no Teams quando as duas tentativas do PAD falharem.
-- Usar `HH` (24h) no nome dos arquivos de resposta gerados pelo PAD.
+## 👤 Autor
+
+**Antonio Augusto Geraldes Filho**
+Estudante de Análise e Desenvolvimento de Sistemas (Senac-RS) · Estagiário de Dados/TI na AGERGS
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/antonio-augusto-geraldes-filho-b59bb234b/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)](https://github.com/antonioagf466)
 
 ---
 
-[⬆ Voltar ao topo](#topo) · [⬅ Voltar ao portfólio](https://github.com/antonioagf466/github_dados)
+> **Todos os dados utilizados neste projeto são públicos, e seu uso neste portfólio foi autorizado pela AGERGS.**
+
+[⬆ Voltar ao topo](#topo) · [⬅ Voltar ao portfólio](https://github.com/antonioagf466/portfolio)

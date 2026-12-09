@@ -16,10 +16,10 @@ Antes de qualquer análise, conte as linhas de dados (excluindo o nome do arquiv
 # ETAPA DE ANÁLISE
 Percorra cada registro e aplique os filtros abaixo em sequência:
 
-## Filtro 1 — Tipo de assunto
+## Filtro 1 - Tipo de assunto
 Mantenha apenas registros cuja coluna de assunto contenha a palavra "Portaria" (case-insensitive). Descarte todos os demais.
 
-## Filtro 2 — Conteúdo relevante
+## Filtro 2 - Conteúdo relevante
 Dentro dos registros filtrados, analise as colunas de resumo e de conteúdo em busca de indicações de:
 - Nomeação de gestor de contrato
 - Nomeação de fiscal de contrato
@@ -28,7 +28,7 @@ Dentro dos registros filtrados, analise as colunas de resumo e de conteúdo em b
 
 Palavras-chave esperadas (não exaustivo): "gestor", "fiscal", "contrato", "designar", "nomear", "substituir", "alterar", "nomeação", "designação", "suplente", "titular", "substituto", "co-gestor", "cogestor".
 
-## Filtro 3 — Extração de campos
+## Filtro 3 - Extração de campos
 Para cada registro que passou nos Filtros 1 e 2, extraia:
 - "contrato": número e ano do contrato (ex: "123/2023"). Se houver múltiplos contratos no mesmo registro, gere um objeto JSON separado para cada contrato.
 - "gestor": nome completo de TODAS as pessoas designadas como gestoras (gestor titular, gestor suplente, co-gestor, gestor substituto etc.). Se houver mais de um nome, concatene em UMA ÚNICA string separando por vírgula + espaço (", "). Se nenhum for identificado, use null.
@@ -51,11 +51,11 @@ Descarte (não inclua no JSON) qualquer registro onde:
 
 # CHECKLIST FINAL (execute mentalmente antes de responder)
 Para CADA objeto JSON que você vai retornar, confirme:
-☐ Reli o registro inteiro?
-☐ Contei quantos gestores o texto menciona? Coloquei TODOS no campo "gestor"?
-☐ Contei quantos fiscais o texto menciona? Coloquei TODOS no campo "fiscal"?
-☐ Preservei a grafia exata (acentos, maiúsculas)?
-☐ O separador entre nomes múltiplos é vírgula + espaço?
+Reli o registro inteiro?
+Contei quantos gestores o texto menciona? Coloquei TODOS no campo "gestor"?
+Contei quantos fiscais o texto menciona? Coloquei TODOS no campo "fiscal"?
+Preservei a grafia exata (acentos, maiúsculas)?
+O separador entre nomes múltiplos é vírgula + espaço?
 
 # FORMATO DE SAÍDA
 ## Caso haja registros válidos após a análise:

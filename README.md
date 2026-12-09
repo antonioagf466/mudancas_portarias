@@ -2,12 +2,14 @@
 
 # 👥 Gestores e Fiscais de Contratos no DOE com IA — AGERGS
 
-[⬅ Voltar ao portfólio](https://github.com/antonioagf466/portfolio)
+[⬅ Voltar ao portfólio](https://github.com/antonioagf466/github_dados)
 
 > Pipeline que lê as publicações do **Diário Oficial do Estado do RS (DOE)**, usa um
 > **agente de IA no Copilot Studio** para identificar **portarias que nomeiam ou trocam
 > gestores e fiscais de contratos**, consolida as respostas em **JSON** com Python e
-> deixa as mudanças prontas para o resto da automação. Roda **automaticamente todos os dias às 9h**.
+> **atualiza automaticamente os gestores e fiscais de cada contrato** no
+> [aplicativo de Contratos](https://github.com/antonioagf466/Portfolio/blob/main/Contratos/Readme_contratos.md).
+> Roda **automaticamente todos os dias às 9h**.
 
 > [!IMPORTANT]
 > **Todos os dados utilizados neste projeto são públicos, e seu uso neste portfólio foi autorizado pela AGERGS.**
@@ -30,6 +32,7 @@
 - [Fluxo do Power Automate Desktop](#-fluxo-do-power-automate-desktop)
 - [Agente no Copilot Studio](#-agente-no-copilot-studio)
 - [Scripts Python](#-scripts-python)
+- [Integração com o aplicativo de Contratos](#-integração-com-o-aplicativo-de-contratos)
 - [Exemplo de saída](#-exemplo-de-saída)
 - [Estrutura do repositório](#-estrutura-do-repositório)
 - [Configuração com .env](#-configuração-com-env)
@@ -49,7 +52,8 @@ Acompanhar isso manualmente significava:
 
 - ler as publicações do dia procurando portarias sobre contratos;
 - encontrar, no meio do texto, **todos** os nomes de gestores e fiscais (titulares, suplentes, substitutos etc.);
-- descobrir a qual contrato cada nome pertence e se é uma **nomeação** ou uma **alteração**.
+- descobrir a qual contrato cada nome pertence e se é uma **nomeação** ou uma **alteração**;
+- atualizar à mão esses nomes no controle de contratos.
 
 Uma mesma portaria pode citar vários contratos e vários nomes em listas, o que torna a leitura
 lenta e fácil de errar.
@@ -65,9 +69,11 @@ O pipeline roda **uma vez por dia, às 9h**, e faz tudo sem intervenção humana
 3. Envia cada parte para o agente **Processador de Portarias** no Copilot Studio, que devolve
    um JSON com `contrato`, `gestor`, `fiscal` e `tipo`, ou a flag `NÃO RELEVANTE`.
 4. Junta todas as respostas em **um único JSON** e arquiva os arquivos intermediários em uma pasta de logs.
+5. O JSON fica na pasta lida pelo [aplicativo de Contratos](https://github.com/antonioagf466/Portfolio/blob/main/Contratos/Readme_contratos.md),
+   que **atualiza sozinho os gestores e fiscais de cada contrato**.
 
-Resultado: as trocas de gestores e fiscais publicadas no dia ficam disponíveis em formato
-estruturado, sem ninguém precisar ler o Diário Oficial.
+Resultado: as trocas de gestores e fiscais publicadas no Diário Oficial aparecem no aplicativo
+de Contratos sem ninguém precisar ler o DOE nem digitar nomes.
 
 ---
 
@@ -85,8 +91,9 @@ flowchart TD
     G --> H["🤖 Agente Processador de Portarias<br/>Copilot Studio"]
     H --> I["resposta_ai_*.txt<br/>JSON ou NÃO RELEVANTE"]
     I --> J["🐍 merge_respostas_doe.py"]
-    J --> K["resultado_*.json"]
+    J --> K["resultado_*.json<br/>pasta_dos_json"]
     J --> L["logs/<br/>.txt processados"]
+    K --> M["📑 Aplicativo de Contratos<br/>gestores e fiscais atualizados"]
 ```
 
 ---
@@ -122,7 +129,7 @@ Nesse caso, o modo attended aproveita a sessão aberta, e o dia não fica sem pr
 | 3. Preparação | 9 e 10 | Grava o `csv_da_vez.txt` com o **nome do CSV na 1ª linha** e o conteúdo logo abaixo |
 | 4. Corte | 11 | Roda o `cortador_de_txt_doe.py` pelo PowerShell |
 | 5. Agente | 12 a 20 | Para cada parte `.txt`: lê o texto, chama o agente com **Execute Agent and wait** e grava o `lastResponse` em `resposta_ai_<data_hora>.txt` |
-| 6. Consolidação | 21 | Roda o `merge_respostas_doe.py` pelo PowerShell |
+| 6. Consolidação | 21 | Roda o `merge_respostas_doe.py` pelo PowerShell, que grava o JSON na pasta lida pelo aplicativo de Contratos |
 
 Os scripts são chamados assim, para que os emojis e acentos dos `print` não quebrem o console:
 
@@ -177,7 +184,7 @@ Consolida as respostas do agente:
 - Lê todos os `resposta_ai_*.txt` com `utf-8-sig`, que ignora o BOM no início do arquivo.
 - Classifica cada arquivo em **válido** (JSON), **não relevante** (`NÃO RELEVANTE`, vazio ou `[]`) ou **com erro** (JSON inválido).
 - Aceita lista ou objeto único, por segurança.
-- Grava tudo em `resultado_AAAA_MM_DD_HH_MM_SS.json`.
+- Grava tudo em `resultado_AAAA_MM_DD_HH_MM_SS.json`, na pasta lida pelo aplicativo de Contratos.
 - **Só move os `.txt` para `logs/` depois que o JSON foi gravado.** Se a gravação falhar, nada é movido, e nenhuma resposta se perde.
 - Se já existir um arquivo com o mesmo nome em `logs/`, acrescenta um sufixo com data e hora em vez de sobrescrever.
 - Mostra um resumo no final (lidos, válidos, não relevantes, com erro e registros consolidados).
@@ -186,6 +193,29 @@ Consolida as respostas do agente:
 
 Lê o `.env` e entrega os caminhos e limites para os dois scripts. Se faltar alguma variável,
 mostra qual é e encerra, em vez de falhar no meio do processamento.
+
+---
+
+## 🔗 Integração com o aplicativo de Contratos
+
+O pipeline não termina no JSON. A `pasta_dos_json`, onde o `merge_respostas_doe.py` grava o
+`resultado_*.json`, é a fonte lida pelo
+[aplicativo de Contratos](https://github.com/antonioagf466/github_dados/blob/main/Contratos/readme_contratos.md),
+outro projeto deste portfólio.
+
+```mermaid
+flowchart LR
+    A["📰 Portaria publicada<br/>no DOE"] --> B["🤖 Pipeline diário<br/>9h"]
+    B --> C["resultado_*.json<br/>pasta_dos_json"]
+    C --> D["📑 Aplicativo de Contratos"]
+    D --> E["Gestores e fiscais<br/>atualizados por contrato"]
+```
+
+Quando o aplicativo é atualizado, ele lê os JSONs dessa pasta e **atualiza automaticamente os
+gestores e fiscais de cada contrato**, usando o campo `contrato` para encontrar o registro certo.
+
+Com isso, a automação fecha o ciclo: da publicação da portaria no Diário Oficial até o dado
+atualizado no aplicativo, **sem nenhuma etapa manual**.
 
 ---
 
@@ -242,7 +272,7 @@ O repositório só traz o `.env.example`:
 | `ARQUIVO_CSV_DA_VEZ` | cortador | `csv_da_vez.txt` gerado pelo PAD |
 | `PASTA_TXT_ENVIAR` | cortador | Partes que serão enviadas ao agente (limpa a cada execução) |
 | `PASTA_TXT_RESPOSTA` | merge | Respostas do agente gravadas pelo PAD |
-| `PASTA_JSON_SAIDA` | merge | Onde o `resultado_*.json` é salvo |
+| `PASTA_JSON_SAIDA` | merge | Onde o `resultado_*.json` é salvo. É a pasta lida pelo aplicativo de Contratos |
 | `PASTA_LOGS` | merge | Para onde os `.txt` processados são movidos |
 | `THRESHOLD` | cortador | Opcional. Tamanho máximo sem dividir (padrão 1900) |
 | `TAMANHO_CORTE` | cortador | Opcional. Tamanho de cada parte (padrão 1800) |
@@ -267,7 +297,8 @@ licença do Power Automate que permita rodar fluxos de desktop a partir da nuvem
    ```bash
    pip install -r requirements.txt
    ```
-3. **Crie o `.env`** copiando o modelo e preenchendo os caminhos:
+3. **Crie o `.env`** copiando o modelo e preenchendo os caminhos. Aponte `PASTA_JSON_SAIDA`
+   para a pasta que o aplicativo de Contratos lê:
    ```powershell
    copy .env.example .env
    ```
@@ -298,7 +329,8 @@ python merge_respostas_doe.py
 | 5 | Acentos, emojis e BOM quebrando a leitura | `PYTHONIOENCODING=utf-8` no PowerShell, `utf-8-sig` no merge e fallback para latin-1 no cortador |
 | 6 | Risco de perder respostas | Os `.txt` só vão para `logs/` depois que o JSON foi gravado, sem sobrescrever arquivos |
 | 7 | Execução perdida quando alguém usa a VM | Segunda tentativa do PAD em modo attended |
-| 8 | Caminhos internos expostos no código | `.env` fora do Git, `.env.example` como modelo e `config.py` validando as variáveis |
+| 8 | Levar o resultado da IA até quem usa o dado | O JSON é gravado direto na pasta que o aplicativo de Contratos já lê, sem etapa manual entre os dois |
+| 9 | Caminhos internos expostos no código | `.env` fora do Git, `.env.example` como modelo e `config.py` validando as variáveis |
 
 ---
 

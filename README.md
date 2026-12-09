@@ -200,7 +200,7 @@ mostra qual é e encerra, em vez de falhar no meio do processamento.
 
 O pipeline não termina no JSON. A `pasta_dos_json`, onde o `merge_respostas_doe.py` grava o
 `resultado_*.json`, é a fonte lida pelo
-[aplicativo de Contratos](https://github.com/antonioagf466/github_dados/blob/main/Contratos/readme_contratos.md),
+[aplicativo de Contratos](https://github.com/antonioagf466/Portfolio/blob/main/Contratos/Readme_contratos.md),
 outro projeto deste portfólio.
 
 ```mermaid

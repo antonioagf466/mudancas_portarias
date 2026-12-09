@@ -2,7 +2,7 @@
 
 # 👥 Gestores e Fiscais de Contratos no DOE com IA — AGERGS
 
-[⬅ Voltar ao portfólio](https://github.com/antonioagf466/github_dados)
+[⬅ Voltar ao portfólio](https://github.com/antonioagf466/portfolio)
 
 > Pipeline que lê as publicações do **Diário Oficial do Estado do RS (DOE)**, usa um
 > **agente de IA no Copilot Studio** para identificar **portarias que nomeiam ou trocam

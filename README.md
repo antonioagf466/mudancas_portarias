@@ -112,8 +112,8 @@ Nesse caso, o modo attended aproveita a sessão aberta, e o dia não fica sem pr
 
 ## 🔄 Fluxo do Power Automate Desktop
 
-![Fluxo do PAD — parte 1](imagens/pad_fluxo_parte1.png)
-![Fluxo do PAD — parte 2](imagens/pad_fluxo_parte2.png)
+![Fluxo do PAD — parte 1](imagens/imagem_fluxo1.png)
+![Fluxo do PAD — parte 2](imagens/imagem_fluxo2.png)
 
 | Etapa | Ações | O que acontece |
 |---|---|---|
@@ -136,7 +136,7 @@ Set-Location "C:\caminho\do\projeto"
 
 ## 🤖 Agente no Copilot Studio
 
-![Agente Processador de Portarias](imagens/agente_copilot_studio.png)
+![Agente Processador de Portarias](imagens/imagem_bot.png)
 
 O agente **Processador de Portarias** recebe o texto de cada parte e devolve **apenas** um array JSON
 ou a flag `NÃO RELEVANTE`. As instruções completas estão em
@@ -191,7 +191,7 @@ mostra qual é e encerra, em vez de falhar no meio do processamento.
 
 ## 📄 Exemplo de saída
 
-![JSON consolidado no VS Code](imagens/json_resultado.png)
+![JSON consolidado no VS Code](imagens/imagem_json.png)
 
 Estrutura do `resultado_*.json` (nomes fictícios):
 

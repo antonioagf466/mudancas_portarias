@@ -69,7 +69,7 @@ O pipeline roda **uma vez por dia, às 9h**, e faz tudo sem intervenção humana
 3. Envia cada parte para o agente **Processador de Portarias** no Copilot Studio, que devolve
    um JSON com `contrato`, `gestor`, `fiscal` e `tipo`, ou a flag `NÃO RELEVANTE`.
 4. Junta todas as respostas em **um único JSON** e arquiva os arquivos intermediários em uma pasta de logs.
-5. O JSON fica na pasta lida pelo [aplicativo de Contratos](https://github.com/antonioagf466/github_dados/blob/main/Contratos/readme_contratos.md),
+5. O JSON fica na pasta lida pelo [aplicativo de Contratos](https://github.com/antonioagf466/Portfolio/blob/main/Contratos/Readme_contratos.md),
    que **atualiza sozinho os gestores e fiscais de cada contrato**.
 
 Resultado: as trocas de gestores e fiscais publicadas no Diário Oficial aparecem no aplicativo

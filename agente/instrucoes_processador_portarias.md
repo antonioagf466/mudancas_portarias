@@ -50,12 +50,12 @@ Descarte (não inclua no JSON) qualquer registro onde:
 - Não foi possível identificar ao menos um nome (gestor ou fiscal).
 
 # CHECKLIST FINAL (execute mentalmente antes de responder)
-Para CADA objeto JSON que você vai retornar, confirme:
-Reli o registro inteiro?
-Contei quantos gestores o texto menciona? Coloquei TODOS no campo "gestor"?
-Contei quantos fiscais o texto menciona? Coloquei TODOS no campo "fiscal"?
-Preservei a grafia exata (acentos, maiúsculas)?
-O separador entre nomes múltiplos é vírgula + espaço?
+- Para CADA objeto JSON que você vai retornar, confirme:
+- Reli o registro inteiro?
+- Contei quantos gestores o texto menciona? Coloquei TODOS no campo "gestor"?
+- Contei quantos fiscais o texto menciona? Coloquei TODOS no campo "fiscal"?
+- Preservei a grafia exata (acentos, maiúsculas)?
+- O separador entre nomes múltiplos é vírgula + espaço?
 
 # FORMATO DE SAÍDA
 ## Caso haja registros válidos após a análise:
